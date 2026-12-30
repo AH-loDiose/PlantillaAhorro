@@ -82,7 +82,11 @@ function escuchar(base) {
   }, e => { clearTimeout(lento); cortar(e) });
   db.escuchar('plan', s => { for (const d of s.docs) if (d.id in cfg) cfg[d.id] = String(d.data().v ?? ''); pinta() }, () => { });
 }
-$('entrar').onclick = () => entrar().catch(e => est('No se pudo entrar (' + (e.code || 'error') + ').'));
+$('entrar').onclick = async () => {
+  const b = $('entrar'); b.disabled = true; est('');
+  try { await entrar() } catch (e) { console.error(e); est('No se pudo entrar: ' + (e.code || e.message)) }
+  b.disabled = false;
+};
 $('salir').onclick = () => salir().then(() => location.reload());
 if (!configurado) est('Falta pegar los datos de Firebase en config.js.');
 else sesion(u => {
