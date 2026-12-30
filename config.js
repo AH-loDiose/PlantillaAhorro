@@ -1,6 +1,6 @@
 // Pega aquí los datos que te da Firebase (Configuración del proyecto > Tus apps).
 // No son una contraseña: lo que protege los datos son las reglas de Firestore.
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyA_hq7M2d37d_kUJnV_4p-sdEZxggW25yQ",
   authDomain: "ahorro-de218.firebaseapp.com",
   projectId: "ahorro-de218",
