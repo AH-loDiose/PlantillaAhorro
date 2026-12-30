@@ -4,74 +4,21 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#17111f);--ink:light-dark(#241733,#f3edf9);--soft:light-dark(#655a72,#b9adc6);--line:light-dark(#d8d0e0,#463a55);--field:light-dark(#fff,#241b30);--a:light-dark(#6a35a8,#b58be6);--ai:light-dark(#fff,#1c1028);--b:light-dark(#f28a1e,#ffa347);--bi:#2a1500}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
-.band{padding:24px max(4vw,16px)}.in{max-width:1240px;margin:auto}
-h1,h2,p{margin:0}button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}[hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-input,select,.btn{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--field);padding:8px 12px;font-size:16px}
-.btn.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-<style>
-header{background:#45207a;color:#fff}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:44px}.top .btn{background:#fff;color:#241733;font-weight:500}
-header h1{font-size:20px;font-weight:500}
-#tot{font-size:clamp(44px,9vw,84px);font-weight:700;line-height:1.05;margin-top:10px;font-variant-numeric:tabular-nums}
-#bar{display:flex;height:22px;background:#2d1255;border-radius:11px;overflow:hidden;margin:16px 0 10px}
-#bar i{display:block;width:0;transition:width .3s}#ba{background:#c9a2f5}#bb{background:#f9a03f}
-#est{background:#f9a03f;color:#2a1500}#est .in{padding:10px 0}#est.band{padding-block:0}
-</style>
+<link rel="stylesheet" href="styles.css"></head><body>
 <header class="band"><div class="in"><div class="top"><h1>Ahorro en pareja</h1><button class="btn" id="entrar" hidden>Entrar con Google</button><button class="btn" id="salir" hidden>Salir</button></div>
 <div id="tot">$0</div><p id="sub">de $8.000.000</p>
 <div id="bar"><i id="ba"></i><i id="bb"></i></div><p id="falta">Cargando el tablero…</p></div></header>
 <div id="est" class="band" role="status" hidden><div class="in"></div></div>
-<style>
-#plan{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
-#plan label{display:grid;gap:4px;font-size:14px;color:var(--soft)}#plan label>*{color:var(--ink)}
-#cuota{flex:1 1 260px;font-size:17px}
-</style>
 <section class="band"><div class="in" id="plan">
 <label>¿Para qué ahorran?<input id="motivo" maxlength="60" placeholder="Escriban su meta"></label>
 <label>¿Para cuándo?<input id="fecha" type="date"></label>
 <label>Ahorran cada<select id="cada"><option value="7">Semana</option><option value="15">Quincena</option><option value="30.4">Mes</option></select></label>
 <p id="cuota">Pongan una fecha para saber cuánto le toca a cada uno.</p>
 </div></section>
-<style>
-#tabs{display:none;gap:8px;margin-bottom:16px}
-#tabs button{flex:1;min-height:48px;border:2px solid var(--line);background:none;border-radius:8px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-#dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start}
-.pa{--c:var(--a);--ci:var(--ai)}.pb{--c:var(--b);--ci:var(--bi)}
-.cab{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
-.nom{font-size:24px;font-weight:700;border:0;border-bottom:2px solid var(--c);border-radius:0;padding:4px 0;background:none;flex:1 1 150px}
-.lle{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.det{color:var(--soft);margin:6px 0 14px}
-.hoy{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}.hoy input{flex:1 1 150px}
-.sug{min-height:24px;margin-bottom:12px;font-size:15px}
-.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
-.g button{min-height:44px;padding:0;border:1.5px solid var(--line);border-radius:22px;background:var(--field);font-size:15px;font-variant-numeric:tabular-nums;touch-action:manipulation}
-.g button.s{border:3px dashed var(--c)}
-.g button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--ci);font-weight:500;text-decoration:line-through}
-.g button:disabled{cursor:default}.solo .g [aria-pressed=true]{display:none}
-.ver{display:flex;align-items:center;gap:10px;margin-bottom:16px;min-height:44px}.ver input{width:22px;min-height:22px;accent-color:var(--a)}
-@media(max-width:820px){#tabs{display:flex}#dos{grid-template-columns:minmax(0,1fr)}#dos[data-v=a] .pb,#dos[data-v=b] .pa{display:none}}
-</style>
 <main class="band"><div class="in">
 <div id="tabs"><button id="ta"></button><button id="tb"></button></div>
 <label class="ver"><input type="checkbox" id="solo">Mostrar solo las casillas que faltan</label>
 <div id="dos" data-v="a"></div></div></main>
-<style>
-#his ul{list-style:none;margin:12px 0 0;padding:0;columns:2 300px;column-gap:40px}
-#his li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid}
-#his h2{font-size:24px}#his li span:first-child{overflow-wrap:anywhere}
-#av{position:fixed;left:16px;right:16px;bottom:16px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:5}
-#av button{min-height:44px;border:0;background:none;color:inherit;font-weight:700;text-decoration:underline;padding:0 12px}
-</style>
 <section class="band" id="his"><div class="in"><h2>Últimos ahorros</h2><p id="nada">Todavía no hay ninguno. Toquen una casilla cuando guarden esa plata.</p><ul id="lis"></ul></div></section>
 <div id="av" role="status" hidden><span id="avt"></span><button id="des">Deshacer</button></div>
 <script type="module" src="app.js"></script></body></html>
